@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HU1008-1: Life Skills for Engineers - Quiz Panel</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-xs backdrop-blur-md bg-white/95">
+        <div
+            class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <span
+                    class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">NMAM
+                    Institute of Technology</span>
+                <h1 class="text-xl font-extrabold text-slate-900 mt-1">HU1008-1 : Life Skills for Engineers</h1>
+                <p class="text-xs text-slate-500 font-medium">Department of Humanities • Question Bank MCQ Panel</p>
+            </div>
+
+            <div
+                class="flex flex-wrap items-center gap-3 bg-slate-100 p-1.5 rounded-xl border border-slate-200 self-start md:self-auto">
+                <button id="btn-answer-mode" onclick="switchMode('answer')"
+                    class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all shadow-xs bg-white text-indigo-700">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                        </path>
+                    </svg>
+                    Answer Mode
+                </button>
+                <button id="btn-analysis-mode" onclick="switchMode('analysis')"
+                    class="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Analysis Mode
+                </button>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-200 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex space-x-8 overflow-x-auto custom-scrollbar" aria-label="Tabs">
+                    <button onclick="switchUnit(1)" id="tab-u1"
+                        class="border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap py-3 px-1 text-sm font-bold tracking-wide flex items-center gap-2 transition-all">
+                        <span
+                            class="w-5 h-5 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-xs">1</span>
+                        Unit 1: Intro, Time & Health
+                    </button>
+                    <button onclick="switchUnit(2)" id="tab-u2"
+                        class="border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-3 px-1 text-sm font-bold tracking-wide flex items-center gap-2 transition-all">
+                        <span
+                            class="w-5 h-5 bg-slate-200 text-slate-700 rounded-full flex items-center justify-center text-xs">2</span>
+                        Unit 2: Hobbies, Peers & Stress
+                    </button>
+                    <button onclick="switchUnit(3)" id="tab-u3"
+                        class="border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-3 px-1 text-sm font-bold tracking-wide flex items-center gap-2 transition-all">
+                        <span
+                            class="w-5 h-5 bg-slate-200 text-slate-700 rounded-full flex items-center justify-center text-xs">3</span>
+                        Unit 3: Lifelong Learning & Teams
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-8">
+
+        <div class="flex-1 lg:max-w-[70%]">
+            <form id="quiz-form" onsubmit="evaluateQuiz(event)" class="space-y-6">
+                <div id="questions-container" class="space-y-6">
+                </div>
+
+                <div id="action-panel"
+                    class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex items-center justify-between mt-8">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">End of Selected Assessment Unit</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Ensure all questions are reviewed before evaluation
+                            submission.</p>
+                    </div>
+                    <button type="submit" id="submit-btn"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-sm cursor-pointer hover:shadow-md">
+                        Submit and Evaluate Answers
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="w-full lg:w-[30%] lg:sticky lg:top-[140px] self-start space-y-6">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-3">
+                    Operational Status Overview</h3>
+
+                <div class="mt-4 space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                            <span>Current Tracking Framework Mode:</span>
+                            <span id="badge-mode"
+                                class="text-xs px-2 py-0.5 rounded-md font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-100">Answer
+                                Mode</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl">
+                            <span class="block text-xs font-medium text-slate-500">Unit Coverage Total</span>
+                            <span id="metric-total" class="text-xl font-extrabold text-slate-900 mt-0.5">00</span>
+                        </div>
+                        <div id="metric-completion-box" class="bg-slate-50 border border-slate-100 p-3 rounded-xl">
+                            <span class="block text-xs font-medium text-slate-500">Form Progress Filled</span>
+                            <span id="metric-completed" class="text-xl font-extrabold text-slate-900 mt-0.5">00</span>
+                        </div>
+                    </div>
+
+                    <div id="results-panel" class="hidden border-t border-dashed border-slate-200 pt-4 mt-2">
+                        <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-center">
+                            <span class="block text-xs font-bold uppercase tracking-wider text-emerald-800">Evaluated
+                                Score Metrics</span>
+                            <div class="text-3xl font-black text-emerald-600 my-1">
+                                <span id="score-correct">0</span> / <span id="score-total">0</span>
+                            </div>
+                            <p class="text-xs font-medium text-emerald-700 mt-1">Accuracy Factor Rate: <span
+                                    id="score-percent" class="font-bold">0%</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-slate-900 text-slate-400 rounded-2xl p-6 border border-slate-800 shadow-xs text-xs space-y-3">
+                <div class="flex items-center gap-2 text-white font-bold mb-1">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Academic Engineering Instruction
+                </div>
+                <p class="leading-relaxed">This question compilation set maps core outcome performance structures
+                    targeting directly **CO1** and **CO2** vectors for undergraduate curriculum progression evaluation
+                    modules across modern engineering domains.</p>
+                <div class="pt-2 border-t border-slate-800 text-[10px] text-slate-500 flex justify-between">
+                    <span>HU1008-1 Syllabus</span>
+                    <span>© NMAMIT Academic Press</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Full Question Bank Array Matrix Structure Containing Structured Strings Exact String Matching from Source Documents
+        const questionBank = {
+            1: [
+                { id: 1, co: "CO1", q: "………………… are defined as psychological abilities for adaptive and positive behaviors.", options: { a: "Life skills", b: "Recreational skills", c: "Soft skills", d: "Vocational skills" }, ans: "a" },
+                { id: 2, co: "CO1", q: "The values of life skills include", options: { a: "All of these", b: "Concerned about the welfare of others", c: "Capable of having an influence on the world", d: "Aware of their rights and responsibilities" }, ans: "a" },
+                { id: 3, co: "CO1", q: "………………… defined as the feeling of pity and sorrow for someone else’s misfortune:", options: { a: "Sympathy", b: "Empathy", c: "Values", d: "Courtesy" }, ans: "a" },
+                { id: 4, co: "CO1", q: "Which term refers to relationships or communication that occurs between two or more people?", options: { a: "Interpersonal", b: "Intra -personal", c: "Intimate", d: "Cordial" }, ans: "a" },
+                { id: 5, co: "CO1", q: "………………… refers to the ability to recognize, understand, and manage one's own emotions as well as the emotions of others", options: { a: "EQ", b: "SQ", c: "IQ", d: "PQ" }, ans: "a" },
+                { id: 6, co: "CO1", q: "……………… are activities structured to feel like real experiences?", options: { a: "Simulations", b: "Communication", c: "Drama", d: "Skills" }, ans: "a" },
+                { id: 7, co: "CO1", q: "………… method is used to enhance life skills.", options: { a: "audio-visual activities", b: "Stress", c: "self-unawareness", d: "MBIT" }, ans: "a" },
+                { id: 8, co: "CO1", q: "Critical thinking requires basic qualities such as:", options: { a: "All of these", b: "Flexibility", c: "Persistence", d: "Open-mindedness" }, ans: "a" },
+                { id: 9, co: "CO1", q: "The life skills approach encompasses and balances all the three components, namely Knowledge, Skills and _______.", options: { a: "Attitudes", b: "Empathy", c: "Sympathy", d: "Apathy" }, ans: "a" },
+                { id: 10, co: "CO1", q: "…….. is a novel way of seeing or doing things that generates new ideas, has a shifting perspective, conceives something new, and builds on other ideas.", options: { a: "Critical thinking", b: "Creative thinking", c: "Self-awareness", d: "sympathy" }, ans: "b" },
+                { id: 11, co: "CO1", q: "…….. is the translation of the German term Einfühlung, meaning, ‘to feel as one with’", options: { a: "Empathy", b: "Sympathetic", c: "Sympathy", d: "Empathetic" }, ans: "a" },
+                { id: 12, co: "CO1", q: "According to Daniel Goleman, “……………… is a master aptitude, a capacity that profoundly affects all other abilities, either facilitating or interfering.”", options: { a: "Emotional intelligence", b: "Creative thinking", c: "Interpersonal Skills", d: "Critical thinking" }, ans: "a" },
+                { id: 13, co: "CO1", q: "…….. skills are important for relating positively with people we interact with.", options: { a: "Interpersonal Skills", b: "Creative thinking", c: "Critical thinking", d: "Empathy" }, ans: "a" },
+                { id: 14, co: "CO2", q: "Determining alternative solutions to a problem is related to ……………skill.", options: { a: "problem solving skills", b: "refusal skills", c: "Critical thinking", d: "effective communication skill" }, ans: "a" },
+                { id: 15, co: "CO1", q: "Life skills help people establish productive …………………. relationships.", options: { a: "Interpersonal", b: "Social", c: "Cultural", d: "Personal" }, ans: "a" },
+                { id: 16, co: "CO1", q: "An individual must be able to evaluate the future consequences of their present actions. This is an example of………. skill.", options: { a: "critical thinking skill", b: "inter-personal skill", c: "Communication skill", d: "None of these" }, ans: "a" },
+                { id: 17, co: "CO1", q: "……………. skill includes the verbal and non-verbal aspects.", options: { a: "Communication", b: "Advocacy", c: "Decision making", d: "Problem solving" }, ans: "a" },
+                { id: 18, co: "CO1", q: "What term best describes a person who recognizes and believes in their own worth and abilities?", options: { a: "Self-confidence", b: "Self-worth", c: "Self-evaluation", d: "Self-knowledge" }, ans: "a" },
+                { id: 19, co: "CO1", q: "Life skill education provides a foundation for adults’ ……….behavior.", options: { a: "Social", b: "Psychological", c: "Economic", d: "Cultural" }, ans: "b" },
+                { id: 20, co: "CO2", q: "Self-evaluation skills help to set…………", options: { a: "Goals", b: "Carrier", c: "Education", d: "Family" }, ans: "a" },
+                { id: 21, co: "CO2", q: "Development of life skills enables the adolescent to be …………….in society.", options: { a: "Accepted", b: "Passive", c: "Active", d: "Rejected" }, ans: "c" },
+                { id: 22, co: "CO2", q: "Ability to express feelings and provide feedback is related to ……………skills.", options: { a: "Interpersonal skill", b: "Management skill", c: "Motivational skill", d: "Decision-making skill" }, ans: "a" },
+                { id: 23, co: "CO1", q: "Active listening is an example of …...ability.", options: { a: "Interpersonal", b: "Cultural", c: "Personal", d: "Social" }, ans: "a" },
+                { id: 24, co: "CO1", q: "Positive thinking will help to manage ……………..", options: { a: "Stress", b: "Super Ego", c: "Happiness", d: "We-feeling" }, ans: "a" },
+                { id: 25, co: "CO1", q: ".......... focuses not only on knowledge and attitude change but, more importantly, on behavior change.", options: { a: "life skill education", b: "formal education", c: "Informal education", d: "adult education" }, ans: "a" },
+                { id: 26, co: "CO1", q: "Which of the following refers to abilities that support adaptive and positive behavior, helping individuals effectively manage life’s demands and challenges?", options: { a: "Thinking", b: "Attitude", c: "Creativity", d: "Life skills" }, ans: "d" },
+                { id: 27, co: "CO1", q: "Critical thinking means..........", options: { a: "Higher level thinking that aims to solve a problem.", b: "Logically analyzing arguments in a critical way.", c: "Finding faults and weaknesses in other people’s arguments.", d: "Disciplined thinking and judgment" }, ans: "b" },
+                { id: 28, co: "CO1", q: "According to Hoffman, everyone is born with the capability of feeling ……...", options: { a: "pain", b: "sorrow", c: "Empathy", d: "entertainment" }, ans: "c" },
+                { id: 29, co: "CO1", q: "Ability to perceive the visual structures dynamically is referred as...", options: { a: "Pictures", b: "Visual intelligence", c: "See", d: "Hear" }, ans: "b" },
+                { id: 30, co: "CO2", q: "……... the ability to use words and language effectively.", options: { a: "Elegancy", b: "Verbal intelligence", c: "Adequacy", d: "Critical thinking" }, ans: "b" },
+                { id: 31, co: "CO1", q: "Thinking about other things while listening to others is called ………………法.", options: { a: "Mind drift", b: "Inactive listening", c: "Listening mistake", d: "Passive listening" }, ans: "a" },
+                { id: 32, co: "CO1", q: "……………. helps to capture the listener’s attention directly.", options: { a: "Gesture", b: "Communication", c: "Message", d: "Hints" }, ans: "a" },
+                { id: 33, co: "CO1", q: "Listening skills are a prerequisite for structural execution of:", options: { a: "Group discussion", b: "Intra Personal Communication", c: "Speaking", d: "Public discussion" }, ans: "c" },
+                { id: 34, co: "CO2", q: "…………….. is a conversation between two people.", options: { a: "Dialogue", b: "Debate", c: "Discussion", d: "Monologue" }, ans: "a" },
+                { id: 35, co: "CO2", q: "The term ‘self-esteem’ comes from a structural root framework word of:", options: { a: "Greek", b: "French", c: "Latin", d: "Portuguese" }, ans: "c" },
+                { id: 36, co: "CO2", q: "…………….. means pride in one’s self-respect.", options: { a: "Self-esteem", b: "Self-appraisal", c: "Self-awareness", d: "Self-confidence" }, ans: "a" },
+                { id: 37, co: "CO2", q: "…………….. is a clear perception of your personality.", options: { a: "Awareness", b: "Assessment", c: "Identity", d: "Control" }, ans: "a" },
+                { id: 38, co: "CO2", q: "…………….. an ability to observe one’s behavior, action, thoughts, feelings and emotions.", options: { a: "Self-awareness", b: "Self-identification", c: "Self-evaluation", d: "Self-assessment" }, ans: "a" },
+                { id: 39, co: "CO2", q: "It is otherwise called self-discipline. (…………….. also called self-discipline.)", options: { a: "Self-control", b: "Self-identity", c: "Self-evaluation", d: "Self-assessment" }, ans: "a" },
+                { id: 40, co: "CO2", q: "…………….. is internal processes that activate, guide, and maintain behavior.", options: { a: "Motivation", b: "Emotion", c: "Hard work", d: "Goal attainment" }, ans: "a" },
+                { id: 41, co: "CO1", q: "The word SQ (Social Quotient) is originally coined by structural analysis of:", options: { a: "Edward Thorndike", b: "Ketron Aura", c: "Robert Sternberg", d: "Steven Vernon" }, ans: "c" },
+                { id: 42, co: "CO2", q: "Time management is defined systematically as:", options: { a: "Planning how to divide time between activities", b: "Arranging appointments on a calendar", c: "Completing tasks as quickly as possible", d: "Setting strict schedules for each day" }, ans: "a" },
+                { id: 43, co: "CO2", q: "Time management is important because precisely:", options: { a: "It reduces stress and improves productivity", b: "It helps you avoid work entirely", c: "It allows you to work long hours without breaks", d: "It ensures you complete all tasks without any errors" }, ans: "a" },
+                { id: 44, co: "CO2", q: "First step in effective time management is executing:", options: { a: "Identifying your goals", b: "Making a to-do list", c: "Prioritizing tasks", d: "Setting deadlines for each task" }, ans: "a" },
+                { id: 45, co: "CO1", q: "…………….. is an example of a time-wasting activity.", options: { a: "Attending unnecessary meetings", b: "Taking breaks between tasks", c: "Checking emails at designated times", d: "Prioritizing important task" }, ans: "a" },
+                { id: 46, co: "CO1", q: "How can you prioritize tasks effectively?", options: { a: "By working on tasks based on their complexity", b: "By working on tasks in the order they were received", c: "By working on tasks based on their urgency and importance", d: "By working on tasks that are easier to complete first" }, ans: "c" },
+                { id: 47, co: "CO1", q: "How can saying “no” help with time management framework operations?", options: { a: "It allows you to focus on your own tasks and priorities", b: "It helps you avoid all commitments", c: "It prevents you from ever taking on new responsibilities", d: "It increases stress and workload" }, ans: "a" },
+                { id: 48, co: "CO1", q: "What is the purpose of setting deadlines for active structural tasks?", options: { a: "To create a sense of urgency and accountability", b: "To ensure tasks are completed as quickly as possible", c: "To allow for flexibility in task completion", d: "To measure your overall productivity" }, ans: "a" },
+                { id: 49, co: "CO1", q: "Which of the operational examples represents multi-tasking vectors?", options: { a: "Simultaneously working on multiple tasks", b: "Focusing on one task at a time", c: "Working on two tasks sequentially", d: "Juggling multiple tasks with no order" }, ans: "a" },
+                { id: 50, co: "CO2", q: "How can you avoid tracking procrastination factors?", options: { a: "By breaking tasks into smaller steps", b: "By setting unrealistic deadlines", c: "By taking frequent breaks", d: "By avoiding making to-do lists" }, ans: "a" },
+                { id: 51, co: "CO1", q: "What is the targeted operational purpose of time blocking methodologies?", options: { a: "To allocate specific time slots for different tasks", b: "To eliminate all distractions during work hours", c: "To work on tasks without taking breaks", d: "To limit the number of tasks to work on each day" }, ans: "a" },
+                { id: 52, co: "CO2", q: "What is the core target goal of time management systems?", options: { a: "To make the most of available time", b: "To make time go by faster", c: "To complete tasks as quickly as possible", d: "To eliminate all breaks and free time" }, ans: "a" },
+                { id: 53, co: "CO1", q: "How can delegating tasks help with strategic time management matrix operations?", options: { a: "It frees up time to focus on higher-priority tasks", b: "It allows you to procrastinate on tasks", c: "It avoids the need to prioritize tasks", d: "It reduces the overall workload" }, ans: "a" },
+                { id: 54, co: "CO1", q: "What is the true purpose of using time management toolkits and tracking software?", options: { a: "To help track and manage tasks efficiently", b: "To eliminate the need for setting deadlines", c: "To reduce productivity and create distractions", d: "To replace the need for prioritizing tasks" }, ans: "a" },
+                { id: 55, co: "CO1", q: "Which options match external structural time-wasting parameters?", options: { a: "Frequent interruptions", b: "Procrastination", c: "Setting unrealistic goals", d: "Using time management techniques" }, ans: "a" },
+                { id: 56, co: "CO1", q: "Which parameter exemplifies an internal psychological time-wasting variant?", options: { a: "Procrastinating on tasks", b: "Setting realistic deadlines", c: "Prioritizing tasks based on urgency and importance", d: "Using time management techniques" }, ans: "a" },
+                { id: 57, co: "CO1", q: "How does comprehensive time management systems reduce physiological stress impacts?", options: { a: "By helping you plan and prioritize tasks", b: "By increasing workload and deadlines", c: "By allowing for more breaks and free time", d: "By creating a sense of urgency and pressure" }, ans: "a" },
+                { id: 58, co: "CO1", q: "What is the operational context of executing the Pareto Principle inside time modules?", options: { a: "To identify the most critical tasks that yield the greatest results", b: "To focus only on urgent tasks", c: "To allocate time based on the complexity of tasks", d: "To achieve 100% productivity" }, ans: "a" },
+                { id: 59, co: "CO1", q: "How does setting realistic target parameters contribute directly to scheduling output?", options: { a: "It helps create a sense of urgency and accountability", b: "It ensures tasks are completed as quickly as possible", c: "It allows for flexibility and avoids any pressure", d: "It eliminates the need for prioritizing task" }, ans: "a" },
+                { id: 60, co: "CO1", q: "Which system splits an operational day block directly into segregated targeted execution task sets?", options: { a: "Time blocking", b: "The Pareto Principle", c: "The ABCD Method", d: "The Pomodoro Technique" }, ans: "a" },
+                { id: 61, co: "CO1", q: "Why must overloading a tracking framework format with commitments be systematically avoided?", options: { a: "It reduces stress and prevents burnout", b: "It allows for more breaks and free time", c: "It ensures you complete all tasks on time", d: "It eliminates the need for prioritizing tasks" }, ans: "a" },
+                { id: 62, co: "CO1", q: "What is the structural focus of utilizing the ABCD methodology parameters?", options: { a: "To categorize tasks based on their urgency and importance", b: "To prioritize tasks based on complexity", c: "To eliminate all low-priority tasks", d: "To ensure all tasks are completed simultaneously" }, ans: "a" },
+                { id: 63, co: "CO2", q: "How can optimized time schedules directly improve baseline work-life equilibrium indexes?", options: { a: "By allowing for more leisure and personal time", b: "By increasing the number of work hours", c: "By reducing the number of tasks to complete", d: "By eliminating the need for prioritizing tasks" }, ans: "a" },
+                { id: 64, co: "CO1", q: "What is the primary baseline benefit derived from using tactical management matrices?", options: { a: "It increases productivity and efficiency", b: "It eliminates the need for prioritizing tasks", c: "It reduces the need to set deadlines", d: "It helps identify time-wasting activities" }, ans: "a" },
+                { id: 65, co: "CO1", q: "What is the purpose of setting specific goals in time management framework platforms?", options: { a: "To focus your efforts and prioritize tasks", b: "To create a never-ending to-do list", c: "To track your past achievements", d: "To allocate time for each task" }, ans: "a" },
+                { id: 66, co: "CO1", q: "How does timeline tracking actively assist execution formatting under tight deadlines?", options: { a: "By creating a sense of urgency and accountability", b: "By avoiding all commitments", c: "By setting unrealistic deadlines", d: "By multitasking on multiple tasks at once" }, ans: "a" },
+                { id: 67, co: "CO1", q: "Personality disorders (PD) consist of a cluster of subtypes. Which features are common?", options: { a: "All of these", b: "enduring patterns that deviate markedly from cultural expectations", c: "unusual event interpretations, mood swings, or impulsive behavior", d: "impairments in social and occupational functioning" }, ans: "a" },
+                { id: 68, co: "CO1", q: "What characterizes the tendency of narcissistic personality disorders to overestimate capabilities?", options: { a: "a pervasive need for admiration", b: "An inability to monitor reality", c: "impulsive behavior such as drug abuse", d: "unusual ideas of reference" }, ans: "a" },
+                { id: 69, co: "CO1", q: "The erratic behavioral patterns of Antisocial Personality Disorders often track directly to switching between:", options: { a: "Dysfunctional schemas", b: "Dysfunctional memories", c: "Dysfunctional hearing", d: "Dysfunctional Balance" }, ans: "a" },
+                { id: 70, co: "CO1", q: "Research ties Borderline Personality Disorders to brain anomalies regarding impulsive actions in which tracking matrix area?", options: { a: "Dopamine", b: "Circuitry", c: "Anatomy", d: "Corpus callosum functioning" }, ans: "b" },
+                { id: 71, co: "CO1", q: "The World Health Day is celebrated globally on ________.", options: { a: "7th April", b: "1st March", c: "6th October", d: "10th December" }, ans: "a" },
+                { id: 72, co: "CO1", q: "Cleanliness, physical exercise, rest, and sleep are categorized as structural parts of ________.", options: { a: "Personal hygiene", b: "Hygiene", c: "Social hygiene", d: "None of these" }, ans: "a" },
+                { id: 73, co: "CO1", q: "Which of the following activities constitutes an explicitly unhealthy lifestyle habit?", options: { a: "Eating without washing one’s hand", b: "Sharing food", b: "Bathing twice a day", d: "Drinking boiled water" }, ans: "a" },
+                { id: 74, co: "CO1", q: "Which structural option is NOT classified pathologically as a bacterial disease anomaly vector?", options: { a: "All of these", b: "AIDS", c: "Dengue", d: "Measles" }, ans: "a" },
+                { id: 75, co: "CO2", q: "Which disease condition is identified under scientific categorization as 'Salmonella enterica serotype Typhi'?", options: { a: "Typhoid", b: "Malaria", c: "Diarrhea", d: "Yellow fever" }, ans: "a" },
+                { id: 76, co: "CO2", q: "What is the primary root tracking methodology cause behind Hepatitis viral transmission patterns?", options: { a: "Sharing drug needles", b: "The bite of a mosquito", c: "Drinking contaminated water", d: "All of these" }, ans: "a" },
+                { id: 77, co: "CO1", q: "Which descriptive claim remains pathologically valid regarding active contamination profiles?", options: { a: "Contamination is caused by the entry of germs into drinking water or edible foods.", b: "Contamination is caused by the entry of germs by an insect bite", c: "Contamination is caused by the entry of germs by an animal bite", d: "None of these" }, ans: "a" },
+                { id: 78, co: "CO1", q: "Which tracking variant disease is NOT caused explicitly by standard bacterial pathogens?", options: { a: "Poliomyelitis", b: "Typhoid", c: "Tuberculosis", d: "All of these" }, ans: "a" },
+                { id: 79, co: "CO1", q: "The primary root environmental vector behind contagious disease escalation is summarized as:", options: { a: "All of these", b: "Contaminated Air", c: "Contaminated Food", d: "Poor hygienic conditions" }, ans: "a" },
+                { id: 80, co: "CO2", q: "Which component tracking index is vital to baseline human physiological maintenance operations?", options: { a: "All of these", b: "Vaccination", c: "Balanced diet", d: "Personal hygiene" }, ans: "a" },
+                { id: 81, co: "CO2", q: "Which substance directly triggers fat synthesis elevation, vascular dilation, hypoglycemia, and gastric mucosal inflammation?", options: { a: "drug addiction and tobacco", b: "alcohol", c: "tobacco", d: "drug addiction" }, ans: "b" },
+                { id: 82, co: "CO2", q: "Consumption of which primary addictive chemical explicitly indices structural tunnel vision?", options: { a: "Alcohol", b: "Smoking", c: "Barbiturates", d: "Vitamin A deficiency" }, ans: "a" },
+                { id: 83, co: "CO2", q: "Mixing alcohol directly with which tracking medical chemical variant introduces immediate high fatality risk potentials?", options: { a: "Barbiturate", b: "Morphine", c: "Opium", d: "All of these" }, ans: "d" },
+                { id: 84, co: "CO1", q: "Which drug compound combines with alcohol to generate profound state drowsiness without independent sedative actions?", options: { a: "Antihistamine", b: "Marijuana", c: "Valium", d: "Barbiturate" }, ans: "a" },
+                { id: 85, co: "CO2", q: "What is the primary dynamic structural chemical constituent inside modern commercial standard alcoholic beverages?", options: { a: "Ethyl alcohol", b: "Propyl alcohol", c: "Methyl alcohol", d: "Mix of all of these" }, ans: "a" },
+                { id: 86, co: "CO2", q: "Fatty liver syndrome developments directly map biochemically to tracking processes involving:", options: { a: "synthesis of fat from alcohol", b: "synthesis of fatty acids, fat and glycerol", b: "synthesis of fat from amino acids", d: "excessive synthesis of fat from fatty acids" }, ans: "d" },
+                { id: 87, co: "CO2", q: "Chronic state liver damage marked by extensive lipid accumulation due to prolonged alcoholism is diagnosed as:", options: { a: "Cirrhosis", b: "Neuritis", c: "Gastritis", d: "Nephritis" }, ans: "a" },
+                { id: 88, co: "CO2", q: "Which selection constitutes a physiological withdrawal response symptom of alcohol dependency drop profiles?", options: { a: "Nausea and vomiting", b: "Delirium", c: "swollen and patchy face", d: "All of these" }, ans: "d" },
+                { id: 89, co: "CO2", q: "Which consumption asset matches the absolute peak baseline metric driver behind fatty lipid liver deposits?", options: { a: "alcohol", b: "meat and egg", c: "saturated fat", d: "starch" }, ans: "a" },
+                { id: 90, co: "CO1", q: "Which composite list aggregates verified tracking consequences of long-term chronic state alcohol abuse?", options: { a: "cardiovascular diseases, hypertension and fatty liver syndrome", b: "psychosis, hypertension and fatty liver syndrome", c: "ulcers, all types of mental illness, vitamin deficiency, cardiovascular diseases", d: "All of these" }, ans: "d" },
+                { id: 91, co: "CO2", q: "Identify one of the most significant architectural contributions of ICT implementation frameworks inside pedagogy:", options: { a: "Easy access to learning", b: "Easy access to teaching", c: "Easy access to workloads", d: "Easy access to books" }, ans: "a" },
+                { id: 92, co: "CO2", q: "Which component toolkit tracking mechanism is NOT linked natively with core ICT parameters?", options: { a: "Laboratories", b: "Calculation", c: "Slideshow", d: "Video" }, ans: "a" },
+                { id: 93, co: "CO1", q: "To preserve competitive alignment profiles in expanding technical industries, operational leaders must update:", options: { a: "Update technology", b: "Creation", c: "Skill", d: "Knowledge" }, ans: "a" },
+                { id: 94, co: "CO2", q: "____________ is defined structured communication executed precisely to notify or convince market audiences towards specific tasks.", options: { a: "Advertising", b: "Viral video", c: "Mass Media", d: "Social Networking" }, ans: "a" },
+                { id: 95, co: "CO2", q: "What condition status profiles directly qualify under the categorical definitions of \"information overload\"?", options: { a: "When our brains try to process more details than we can handle.", b: "A momentary reaction to breaking news on television or social media", c: "Having access to various forms of traditional and digital media.", d: "Hearing something that we don't like the sounds of." }, ans: "a" },
+                { id: 96, co: "CO2", q: "What downstream cognitive performance drop effect tracks to active state saturation via information overload data streams?", options: { a: "Our brains become fatigued and unfocused.", b: "We withdraw and stop searching for data.", c: "We only process information facts.", d: "Our brains speed up and process faster." }, ans: "a" },
+                { id: 97, co: "CO1", q: "How did digital evolution landscapes catalyze information overload frameworks?", options: { a: "We have access to more forms of data than ever before.", b: "Information overload has limited our ability to find data.", c: "The information age has stopped all forms of overload.", d: "Neither has a bearing on information overload." }, ans: "a" },
+                { id: 98, co: "CO1", q: "Which element functions as a notable risk vector during clinical tracking profiling for drug/substance abuse vulnerability?", options: { a: "Whether the substances are regularly used by other family members", b: "Whether the family environment is rural or urban", c: "Whether you are a twin", d: "Whether you are born in the winter" }, ans: "a" },
+                { id: 99, co: "CO1", q: "In clinical diagnostic substance tracking, the concept parameter of \"self-medication\" stands for:", options: { a: "Amelioration of psychological distress thorough substance use", b: "Doctors prescribing their own drugs", c: "Motive for using a substance", d: "Deciding the drug of choice" }, ans: "a" },
+                { id: 100, co: "CO1", q: "Which operational classification options map definitively into the clinical definition files of Substance Use Disorders (SUD)?", options: { a: "All of these", b: "Alcohol related disorders", c: "Caffeine related disorders", d: "Inhalant related disorders" }, ans: "a" }
+            ],
+            2: [
+                { id: 1, co: "CO1", q: "What is a hobby defined structurally?", options: { a: "Activities which give us fun and joy are hobby.", b: "Activities which give us fun and gardening is hobby.", c: "Activities which make us serious about our work", d: "None of the above" }, ans: "a" },
+                { id: 2, co: "CO1", q: "Which selection identifies exclusively as an indoor tracking hobby classification format?", options: { a: "Reading Books and music.", b: "Travelling and Reading Books.", c: "Collecting stamps and swimming.", d: "Trekking and hiking" }, ans: "a" },
+                { id: 3, co: "CO1", q: "What targeted activity sets fall under the technical parameters definition of philately?", options: { a: "The collecting and study of stamps", b: "The study of non-collection and postage stamps", c: "collect and study the ancient coins", d: "None of the above" }, ans: "a" },
+                { id: 4, co: "CO1", q: "What is the tracking semantic dynamic meaning behind baseline conceptual state activation?", options: { a: "Happiness", b: "Arrogance", c: "Ego", d: "Evolve" }, ans: "d" },
+                { id: 5, co: "CO1", q: "Which selection represents an explicitly external outdoor category hobby module?", options: { a: "Gardening and travelling.", b: "Philately", c: "Numismatics", d: "Cooking" }, ans: "a" },
+                { id: 6, co: "CO1", q: "What linguistic tracking match functions as a structural synonym element for the parameter word \"sporty\"?", options: { a: "Hearty", b: "Joy", c: "Leisure", d: "Sorrow" }, ans: "a" },
+                { id: 7, co: "CO1", q: "An individual who engages systematically in the acquisition and study of currency coinage is named a:", options: { a: "Numismatist", b: "Philatelist", c: "Ornithologist", d: "Statistician" }, ans: "a" },
+                { id: 8, co: "CO1", q: "An individual text tracker who exhibits an intense affinity and collection habit regarding literature books is a:", options: { a: "Bibliophile", b: "Pluviophile", c: "Cosmopolitan", d: "Changeling" }, ans: "a" },
+                { id: 9, co: "CO1", q: "Map out the relational analogy pattern matching: NUMISMATIST : COINS ::", options: { a: "Philatelist: Stamps", b: "Jeweler : Jewels", c: "Cartographer: Maps", d: "Geneticist: Chromosomes" }, ans: "a" },
+                { id: 10, co: "CO2", q: "A subject character tracking element who falsely claims expert structural command or depth of qualification is a:", options: { a: "Charlatan", b: "Crook", c: "Apotheosis", d: "Renegade" }, ans: "a" },
+                { id: 11, co: "CO1", q: "An competitive evaluation matrix gaming sequence which terminates without explicit assignment of win metrics to any party is a:", options: { a: "Draw", b: "Tie", c: "Loss", d: "Toss" }, ans: "a" },
+                { id: 12, co: "CO1", q: "What parameter tracks structural activities that individuals process during personal leisure timelines?", options: { a: "Hobbies", b: "Schools", c: "Sports", d: "Friends" }, ans: "a" },
+                { id: 13, co: "CO1", q: "The psychological evaluation mapping of stable contentment or active high pleasure profiles defines:", options: { a: "Happy", b: "Indoors", c: "Outdoors", d: "Alone" }, ans: "a" },
+                { id: 14, co: "CO1", q: "The targeted implementation of technical capability and cognitive imagination variables to forge novel artifacts is:", options: { a: "Art", b: "Music", c: "Sports", d: "School" }, ans: "a" },
+                { id: 15, co: "CO1", q: "Earnest Klein partitioned standard behavioral habits structurally into:", options: { a: "Intentional and non-intentional habits", b: "Compulsive and non-compulsive habits", c: "Primary and secondary habits", d: "Pressure and non-pressure habits" }, ans: "c" },
+                { id: 16, co: "CO1", q: "When an active tracking individual internalizes a hobby asset configuration deeply, they realize that:", options: { a: "it has become an integral part of our life", b: "it has much more benefits than we realized", c: "it is much more enjoyable to have a hobby", d: "it is quite essential for us to learn some skills through our hobbies" }, ans: "b" },
+                { id: 17, co: "CO1", q: "Regardless of tracking choice parameters (crafts, logic puzzles, athletics), an individual's structural hobby must remain:", options: { a: "A diversion and a passion", b: "Useful for you in the long run", c: "A skill that improves your present circumstances", d: "Followed through till the end" }, ans: "a" },
+                { id: 18, co: "CO1", q: "The comprehensive experiential pathing sequence of pursuing a structural hobby variant remains fundamentally:", options: { a: "Rewarding in itself", b: "Challenging for a person", c: "Demanding in itself", d: "Inspirational for a person" }, ans: "a" },
+                { id: 19, co: "CO1", q: "Securing a structural leisure hobby offers brief professional decompression windows which actively works to:", options: { a: "Rejuvenate your mind and help prepare you to handle challenges in the future in a better way", b: "Give you a peace of mind from all the other problems of daily hectic life and make you feel refreshed", c: "Help you enhance and improve your skills and push you forward on your path to success.", d: "Make you enjoy and appreciate your life much more as you are happy pursuing what you love" }, ans: "a" },
+                { id: 20, co: "CO1", q: "Isolate the strategic structural tracking selection which does NOT identify as an intrinsic asset benefit of hobbies:", options: { a: "Help us to manage our planned time more beneficially", b: "Provides an opportunity for us to socialize with people", c: "Gives us an opportunity to enhance our life", d: "Makes us more confident in ourselves" }, ans: "a" },
+                { id: 21, co: "CO2", q: "If your leisure tracking task offers an internal index of .........., personal confidence levels spike to process workflow changes smoothly.", options: { a: "A sense of purpose", b: "Confidence to move forward", c: "A reason to develop yourself", d: "Skills that help you in your work" }, ans: "a" },
+                { id: 22, co: "CO1", q: "Isolate the option parameter block which does NOT scale as a valid component of hygiene and good habit tracking arrays:", options: { a: "Put sharp objects into eyes and ears", b: "Avoid talking or laughing while eating", c: "Use a hanky while coughing or sneezing", d: "Cutting nails" }, ans: "a" },
+                { id: 23, co: "CO1", q: "The critical path pathology vector making cigarette smoke inhalation structurally damaging to pulmonary systems is that it:", options: { a: "Kills the cilia in the upper respiratory tract", b: "Inhibits the ability of hemoglobin to carry blood", c: "Destroys normal lung cells and grows cancer cells", d: "Weakens muscles participating in breathing" }, ans: "a" },
+                { id: 24, co: "CO1", q: "As a responsible tracking matrix resource principle, individuals must systematically minimize the act to _______ water.", options: { a: "Waste", b: "Store", c: "Use", d: "Save" }, ans: "a" },
+                { id: 25, co: "CO1", q: "To maintain dental tracking sanity vectors, dental hygiene protocols dictate brushing tracking parameters to occur:", options: { a: "Two times a day", b: "Four times", b: "Five times", d: "One time" }, ans: "a" },
+                { id: 26, co: "CO1", q: "Standard baseline physiological physical hygiene schedules indicate the execution of a complete body bath module:", options: { a: "Every day", b: "One day", c: "Once a week", d: "Once a month" }, ans: "a" },
+                { id: 27, co: "CO1", q: "To enforce structural domestic optimization, personal learning assets and wardrobe units must rest in their ____________ positions.", options: { a: "Right", b: "Dirty", c: "Wrong", d: "None of these" }, ans: "a" },
+                { id: 28, co: "CO1", q: "To maintain ecological safety standards across standard tracking environments, waste materials go into the _________.", options: { a: "Dustbin", b: "Outside", c: "Room", d: "Class" }, ans: "a" },
+                { id: 29, co: "CO1", q: "Institutional environmental metrics dictate that personal learning cells and home units remain explicitly:", options: { a: "Clean", b: "Dirty", c: "Bad", d: "All of these" }, ans: "a" },
+                { id: 30, co: "CO2", q: "Healthy peer collaboration communication dynamics dictate that individuals cross-share explicitly ________ parameters.", options: { a: "Good", b: "Bad", c: "Dirty", d: "None of these" }, ans: "a" },
+                { id: 31, co: "CO1", q: "To support adaptive communication workflows, social feedback operations require individuals to express terms ________.", options: { a: "Politely", b: "Rudely", c: "Badly", d: "None of these" }, ans: "a" },
+                { id: 32, co: "CO1", q: "To anchor social stability quotients, tracking metrics advise meaningful active integration and tracking timeline allocations targeting:", options: { a: "All of these", b: "Grandparents", c: "Siblings", d: "Parents" }, ans: "a" },
+                { id: 33, co: "CO1", q: "To prevent gastrointestinal transmission vector paths, hand washing sequences must happen relative to ________ ingestion sequence.", options: { a: "Every", b: "Breakfast", c: "Lunch", d: "Dinner" }, ans: "a" },
+                { id: 34, co: "CO1", q: "Standard alignment tracking rules across technical university fields require dressing parameters to show an explicitly ________ profile.", options: { a: "Clean", b: "Dirty", c: "Bad", d: "None of these" }, ans: "a" },
+                { id: 35, co: "CO1", q: "Nutritional tracking matrices indicate that physical optimization metrics derive fundamentally from eating ________ products.", options: { a: "Healthy", b: "Junk food", c: "Stale", d: "Unhealthy" }, ans: "a" },
+                { id: 36, co: "CO1", q: "To limit cardiovascular risk parameters, human ingestion profiles must keep absolute minimum exposure tracking indexes to ________ options.", options: { a: "Junk", b: "Healthy", c: "Vegetables", d: "Fruits" }, ans: "a" },
+                { id: 37, co: "CO1", q: "To maintain musculoskeletal density benchmarks, physical athletic tracking regimes should manifest across an ________ schedule.", options: { a: "Everyday", b: "One day", c: "Once a week", d: "Once a month" }, ans: "a" },
+                { id: 38, co: "CO1", q: "What downstream biological optimization indicators map into structural consumption of a balanced nutrition layout?", options: { a: "All of these", b: "Good health", c: "Good mood and energy", d: "Improved health and reduced illness" }, ans: "a" },
+                { id: 39, co: "CO1", q: "To balance systematic cellular hydration metrics, an adult tracking lifecycle requires a minimum fluid volume input of:", options: { a: "At least 8 glasses", b: "More than 12 glasses", c: "Between 1-3 glasses", d: "Do not drink water" }, ans: "a" },
+                { id: 40, co: "CO1", q: "Neurological tracking recovery and structural memory consolidation frameworks necessitate a baseline rest tracking duration of:", options: { a: "8-10", b: "5-7", c: "3-5", d: "1-2" }, ans: "b" },
+                { id: 41, co: "CO1", q: "Which baseline choice configuration represents a structurally sound optimization model for nutritional tracking?", options: { a: "Have cereal with milk and fruits for breakfast", b: "Sleep six hours a day", c: "Play a videogame every night", d: "Watching TV all night" }, ans: "a" },
+                { id: 42, co: "CO1", q: "Identify the setting option parameter that does NOT represent an asset feature of a structurally safe dietetic regime:", options: { a: "Eat more fatty foods", b: "Eat more fruits and vegetables", c: "Eat more fiber", d: "Do not eat in a hurry" }, ans: "a" },
+                { id: 43, co: "CO1", q: "To enforce pathogenic vector safety cross-checks inside common tracking zones, you must:", options: { a: "Cover your mouth when you cough or sneeze", b: "Eat pizza everyday", c: "Use toilet paper", d: "Sing in the shower" }, ans: "a" },
+                { id: 44, co: "CO1", q: "What constitutes the absolute primary dietary ingestion window block initializing a standard daily tracking loop?", options: { a: "Breakfast", b: "Tea", c: "Lunch", d: "Dinner" }, ans: "a" },
+                { id: 45, co: "CO1", q: "What tracking systemic degradation profiles display across human body cells if synthetic fast food tracking runs unchecked?", options: { a: "we will see bad things happen to our body", b: "Eat more fruits and vegetables", c: "have an healthy habit", d: "burgers taste better than salad" }, ans: "a" },
+                { id: 46, co: "CO1", q: "To secure baseline physiological tracking longevity markers, your structural framework strategy requires you to:", options: { a: "eat healthy food everyday", b: "sleep all day", c: "eat junk food", d: "Smile" }, ans: "a" },
+                { id: 47, co: "CO1", q: "Which habit structure complies cleanly with diagnostic cross-checks tracking preventative personal sanitation arrays?", options: { a: "Washing hand before and after eating food.", b: "Washing hand before going to toilet.", c: "Brushing teeth once in week.", d: "All of these" }, ans: "a" },
+                { id: 48, co: "CO1", q: "Which behavioral performance element preserves structural bone mineral density index values over time loops?", options: { a: "Exercise", b: "Brushing", c: "Bathing", d: "Eating" }, ans: "a" },
+                { id: 49, co: "CO1", q: "While establishing tactile interface adjustments over electrical conduction units, engineering parameters require using explicit:", options: { a: "Dry hands", b: "Wet hands", c: "Iron rod", d: "Ice" }, ans: "a" },
+                { id: 50, co: "CO1", q: "Evaluating standard therapeutic compounds before administration requires scanning the structural interface label specifically to verify:", options: { a: "Checking the expiry date of the medicine", b: "Reading the name of the doctor", c: "Finding the amount of the medicine", d: "Checking the colour of the medicine." }, ans: "a" },
+                { id: 51, co: "CO1", q: "Minor structural dermal lacerations require tactical stabilization by immediate flushing with water, tracked by application of an:", options: { a: "wash, antiseptic", b: "wash, cold cream", c: "remove, Band-Aid", d: "wash, icepack" }, ans: "a" },
+                { id: 52, co: "CO1", q: "Which protocol selection maps cleanly into standard institutional commuter safety tracking matrices?", options: { a: "Enter into the College bus in a line.", b: "Getting into a moving college bus.", c: "Keep your hand outside the moving bus.", d: "Pushing each other in the moving bus." }, ans: "a" },
+                { id: 53, co: "CO2", q: "The technical semantic framework parameter 'Lexicography' maps directly onto which academic workflow index option?", options: { a: "Compilation of dictionary", b: "Ancient remains", c: "Edicts", d: "Decorative writing" }, ans: "a" },
+                { id: 54, co: "CO2", q: "A specialized structured occupational framework whose tracking boundaries require intensive validation and institutional peer oversight is a:", options: { a: "Profession", b: "Hobby", c: "Passion", d: "Goal" }, ans: "a" },
+                { id: 55, co: "CO1", q: "Which baseline developmental lifecycle age classification tracks with the maximum statistical risk exposure to peer pressure effects?", options: { a: "Teenager", b: "Toddler", c: "Adult", d: "Elder" }, ans: "a" },
+                { id: 56, co: "CO1", q: "Map out the primary interactive systemic vectors through which modern peer pressure parameters propagate across social cohorts:", options: { a: "Verbally and social media", b: "Verbally", c: "US Mail service", d: "Social media" }, ans: "a" },
+                { id: 57, co: "CO2", q: "Which structural management intervention methodology targets a systemic reduction in destructive peer matching variants?", options: { a: "Educate people on the consequences", b: "Outlaw influences", c: "Remove social media sites", d: "Therapy" }, ans: "a" },
+                { id: 58, co: "CO1", q: "Due to high-density tracking metrics showing peer influence vulnerabilities inside youth cohorts, specific supportive digital _______ emerged.", options: { a: "Websites", b: "Stores", c: "Classrooms", d: "Coffee stores" }, ans: "a" },
+                { id: 59, co: "CO1", q: "If a targeted social pressure source confronts your personal tracking boundaries repeatedly, adaptive response code dictates to:", options: { a: "Walk away", b: "Accept", c: "Fight", d: "Steal their wallet" }, ans: "a" },
+                { id: 60, co: "CO1", q: "What architectural parameters isolate explicit social group tracking pressure from implicit ambient lifestyle behavioral modeling?", options: { a: "Explicit peer pressure is when someone directly, or explicitly, pressures you into doing something while implicit peer pressure doesn’t include someone actually telling you to do something or pressuring you", b: "Explicit peer pressure only occurs when someone yells at you to do something – all other forms of peer pressure are implicit", c: "Implicit peer pressure is when you pressure someone to do something, while explicit peer pressure is when another person pressures you to do something", d: "Implicit peer pressure happens when you pressure yourself to do something, while explicit peer pressure is when someone else pressures you to do something" }, ans: "a" },
+                { id: 61, co: "CO2", q: "Which social matrix variable acts as the primary background engine reinforcing implicit peer matching tracking setups?", options: { a: "Social Influence", b: "Internal Influence", c: "Your Mood", d: "The Weather" }, ans: "a" },
+                { id: 62, co: "CO1", q: "What constitutes the absolute optimized defensive communication stance when confronting toxic peer behavior loops?", options: { a: "Be firm in your response and say no that you won’t engage in that activity, and leave if you have to", b: "Ignore the person pressuring you and give them the silent treatment", c: "Yell at the person who is peer pressuring you and berate them until they stop", d: "Succumb to that pressure and do it if it’s not that bad" }, ans: "a" },
+                { id: 63, co: "CO1", q: "The highest efficiency verbal parameter configuration to block an illicit chemical substance offer is to:", options: { a: "firmly say \"no\"", b: "yell \"NO\" and run away as fast as you can", c: "have your friends tell the person that is offering \"no\"", d: "say you will do it the next time you are all together" }, ans: "a" },
+                { id: 64, co: "CO1", q: "The optimal proactive approach to shield personal value systems from negative cohort degradation tracking variables is to:", options: { a: "hang out with friends that share your values and support you", b: "hang out with people that have bad reputations", c: "scream \"NO\" and run away whenever you feel pressure", d: "be aggressive with others so that they leave you alone" }, ans: "a" },
+                { id: 65, co: "CO1", q: "Social tracking environments showcase high instances of negative peer manipulation EXCEPT during scenarios involving:", options: { a: "studying in a group for a test", b: "drugs, alcohol, and tobacco use", c: "truancy and academic dishonesty", d: "sexual activity" }, ans: "a" },
+                { id: 66, co: "CO2", q: "Isolate the option character block which does NOT scale as a valid outcome of constructive, positive peer encouragement arrays:", options: { a: "Added stress and pressure", b: "Encouragement to try new things", c: "Honest feedback from friends", d: "Exposure to new things and fun things" }, ans: "a" },
+                { id: 67, co: "CO1", q: "Sustained peer validation structures can influence all listed variables of an individual's profile EXCEPT:", options: { a: "The food we are allergic to", b: "The clothes we wear", c: "The music we listen to", d: "The food we eat" }, ans: "a" },
+                { id: 68, co: "CO1", q: "Which baseline behavioral tracking choice instantiates an objective manifestation of real-world group tracking pressure parameters?", options: { a: "A friend wanting you to play even though your doctor advised you to wait", b: "Assertively saying ‘No’ when someone asks you to drink", c: "Saying ‘No’ to your relative when they ask you to borrow the car", d: "Leaving a party when someone brings cigarette" }, ans: "a" },
+                { id: 69, co: "CO1", q: "The foundational pillars required to smoothly navigate systemic physiological stress management loops are:", options: { a: "All of these", b: "Recognizing and understanding the signs of stress", c: "Identifying sources of stress", d: "Identifying what we can and can’t control" }, ans: "a" },
+                { id: 70, co: "CO1", q: "Clinical symptom sets displaying rapid mood instability, high irritability, and sudden fear trace stress impacts directly to which sector?", options: { a: "Emotions", b: "Body", c: "Mind", d: "Behavior" }, ans: "a" },
+                { id: 71, co: "CO1", q: "Which underlying life change components serve as verified real-world causal triggers tracking into stress cascade metrics?", options: { a: "All of these", b: "Illness", c: "Academic Demands", d: "Loss of a family member" }, ans: "a" },
+                { id: 72, co: "CO1", q: "Constructive self-preservation and internal buffering patterns during stressful episodes should include all EXCEPT:", options: { a: "Suppressing true feelings", b: "Talking with someone about the stress", c: "Providing some down time for yourself", d: "Creating an emotional outlet" }, ans: "a" },
+                { id: 73, co: "CO1", q: "The deep architecture generating baseline stress variables relies on which fundamental source category structures?", options: { a: "All of these", b: "Social Stressors", b: "Physiological", d: "Thoughts" }, ans: "a" },
+                { id: 74, co: "CO1", q: "Isolate the real-world operational examples that fall strictly under structural environmental stressor classification lines:", options: { a: "All of these", b: "Weather", c: "Traffic", d: "Substandard housing" }, ans: "a" },
+                { id: 75, co: "CO1", q: "Which operational life framework event options map directly into classic tracking blocks for deep social stressors parameters?", options: { a: "All of these", b: "Financial problems", b: "Divorce", d: "Loss of a loved one" }, ans: "a" },
+                { id: 76, co: "CO1", q: "Which dynamic life progression features align pathologically with verified biological physiological stressor inputs?", options: { a: "All of these", b: "Menopause", c: "Giving birth", d: "Sleep disturbances" }, ans: "a" },
+                { id: 77, co: "CO2", q: "Which list configuration isolates the accurate diagnostic profile traits tracking positive eustress mechanics?", options: { a: "All of these", b: "It improves performance", c: "It feels exciting", d: "It motivates" }, ans: "a" },
+                { id: 78, co: "CO1", q: "Which structural tracking characteristics explicitly categorize destructive distress patterns?", options: { a: "All of these", b: "It causes anxiety", c: "It feels unpleasant", d: "It decreases performance" }, ans: "a" },
+                { id: 79, co: "CO1", q: "Which of the analytical conceptual tracking claims remains objectively accurate concerning human stress management variables?", options: { a: "Negative stress is perceived within our coping abilities", b: "Positive stress is short-term", c: "Negative stress can be short or long-term", d: "Negative stress can lead to mental as well as physical problems" }, ans: "d" },
+                { id: 80, co: "CO1", q: "Which list configuration aggregates exclusively real-world operational examples of distress-inducing environmental inputs?", options: { a: "All of these", b: "Unemployment", c: "Legal problems", d: "Divorce" }, ans: "a" },
+                { id: 81, co: "CO1", q: "Which tracking array isolates life framework events classified explicitly as positive developmental eustress parameters?", options: { a: "All of these", b: "New job", c: "Having a child", d: "Buying a home" }, ans: "a" },
+                { id: 82, co: "CO1", q: "What objective physical indicators mark immediate activation of acute systemic anxiety loops during stress events?", options: { a: "All of these", b: "Racing heart", c: "Sweaty palms", d: "Flushed cheeks" }, ans: "a" },
+                { id: 83, co: "CO1", q: "Clinical psychological distress tracking logs confirm anxiety directly forces shifts toward which mental state arrays?", options: { a: "All of these", b: "Irritable", c: "Panicky", d: "Anxious" }, ans: "a" },
+                { id: 84, co: "CO1", q: "What structural cognitive processing biases emerge when internal appraisal metrics shift completely under negative distress?", options: { a: "You think that you cannot cope with the situation", b: "You think that you can cope with the situation", c: "You think that everything will get fine eventually", d: "You think that you will get help immediately" }, ans: "a" },
+                { id: 85, co: "CO1", q: "The macro diagnostic categorizations used to chart holistic distress manifestations across humans are partitioned into:", options: { a: "All of these", b: "Cognitive", c: "Emotional", d: "Physical" }, ans: "a" },
+                { id: 86, co: "CO1", q: "Which structural statement accurately aligns localized symptoms to their verified clinical stress category?", options: { a: "Moodiness is an emotional symptom of stress", b: "Moodiness is a cognitive symptom of stress", c: "Poor judgment is an emotional symptom of stress", d: "Agitation is cognitive symptom of stress" }, ans: "a" },
+                { id: 87, co: "CO1", q: "Which behavior alterations trace directly to tracking logs capturing chronic automated distress adaptations?", options: { a: "All of these", b: "The subject starts eating more or less", c: "The subject starts sleeping more or less", d: "The subject isolates himself/herself from others" }, ans: "a" },
+                { id: 88, co: "CO1", q: "Chronic state generalized muscle pain, hyperventilation, diaphoresis, and elevated pathogen susceptibility categorize as:", options: { a: "Physical symptoms of stress", b: "Behavioral symptoms of stress", c: "Emotional symptoms of stress", d: "Cognitive symptoms of stress" }, ans: "a" },
+                { id: 89, co: "CO1", q: "Identify the absolute primary historical researcher who formally systematized the evolutionary biological \"fight or flight response\":", options: { a: "Walter B. Cannon", b: "Sigmund Freud", c: "Atkinson Potter", d: "Mrunal Sengupta" }, ans: "a" },
+                { id: 90, co: "CO2", q: "The specific customized threshold point where stress variables actively spark behavioral adaptation, vitality, and performance optimization is:", options: { a: "Eustress", b: "Mistress", c: "Distress", d: "Neostress" }, ans: "a" }
+            ],
+            3: [
+                { id: 1, co: "CO2", q: "What is a core technical characteristic defining the modern hyper-accelerated structural technology paradigm shift landscape?", options: { a: "Increased connectivity", b: "Slower development of technologies", c: "Reduced innovation speed", d: "Minimal market competition" }, ans: "a" },
+                { id: 2, co: "CO2", q: "Which real-world ecosystem event exemplifies structural market disruption driven directly by architectural innovation upgrades?", options: { a: "Ride-sharing apps replacing taxi services", b: "Creation of traditional business models", c: "Longer life cycles of devices", d: "Increase in face-to-face communication" }, ans: "a" },
+                { id: 3, co: "CO2", q: "Why do progressively compressing lifecycle horizons across electronic infrastructure nodes escalate toxic global e-waste metrics?", options: { a: "Because frequent upgrades make older devices obsolete", b: "Because people store old devices for long periods", c: "Because there is a decrease in the production of electronic devices", d: "Because technological improvements reduce device functionality" }, ans: "a" },
+                { id: 4, co: "CO2", q: "What operational market driver systematically triggers ultra-high competition dynamics across modern technical commercial spaces?", options: { a: "Constant innovation by companies", b: "Reduced consumer demand", c: "Limited technological innovation", d: "Longer time between product releases" }, ans: "a" },
+                { id: 5, co: "CO2", q: "An enterprise rolls a completely redesigned hardware product configuration annually to defend market metrics. This addresses which landscape trait?", options: { a: "High competition", b: "Reduced R&D investment", c: "Increased e-waste", d: "Longer technology life cycles" }, ans: "a" },
+                { id: 6, co: "CO2", q: "A legacy entertainment computing console hardware ecosystem instantly loses support matrices as a next-gen variant deploys. This showcases:", options: { a: "Frequent upgrades", b: "Economic pressure", c: "Increased connectivity", d: "Job transformation" }, ans: "a" },
+                { id: 7, co: "CO2", q: "How does the deep evolutionary pacing index of computational tech structures rearrange global workforce structural demands?", options: { a: "It leads to the creation of new jobs and elimination of old ones", b: "It limits the demand for innovation", c: "It stabilizes job roles over time", d: "It reduces the need for technological education" }, ans: "a" },
+                { id: 8, co: "CO2", q: "Which scenario models the capacity of consumer demographic appetites to deform technical infrastructure roadmap loops?", options: { a: "High demand for advanced AI in communication", b: "Reduction in device costs over time", c: "Steady demand for older technological devices", d: "Limited interest in frequent upgrades" }, ans: "a" },
+                { id: 9, co: "CO2", q: "Which downstream systemic fallout of accelerated product turnover vectors poses the worst threat to ecosystem balance variables?", options: { a: "Increased e-waste", b: "Job transformation", c: "Increased connectivity", d: "Economic growth" }, ans: "a" },
+                { id: 10, co: "CO2", q: "Which baseline operational methodology must a digital enterprise master to outlast rapid technological obsolescence parameters?", options: { a: "Continuous innovation and product upgrades", b: "Investing heavily in customer service", c: "Limiting research and development", d: "Reducing production to avoid competition" }, ans: "a" },
+                { id: 11, co: "CO2", q: "Why is persistent tracking and optimization mapping of modern tech shifts crucial for engineering professionals?", options: { a: "To remain competitive in the job market", b: "To avoid learning new skills", c: "To increase traditional marketing knowledge", d: "To maintain job roles without changes" }, ans: "a" },
+                { id: 12, co: "CO2", q: "Which real-world professional adaptation path models strategic career upward scaling through continuous educational upgrades?", options: { a: "Acquiring project management skills to qualify for leadership positions", b: "Avoiding career shifts by staying in one role", c: "Transitioning to a non-technical role", d: "Learning a new language for personal satisfaction" }, ans: "a" },
+                { id: 13, co: "CO2", q: "How does deep assimilation of advanced computational marketing systems reinforce an engineering specialist's economic resilience matrix?", options: { a: "It mitigates the risk of job loss due to shifts in traditional marketing", b: "It helps avoid technological change", c: "It limits flexibility in changing environments", d: "It reduces personal growth needs" }, ans: "a" },
+                { id: 14, co: "CO2", q: "Why is structural fluid behavioral adaptability vital when navigating highly volatile, erratic digital project settings?", options: { a: "To transition between roles or industries when needed", b: "To specialize in outdated skills", c: "To stay in a single industry", d: "To avoid switching roles" }, ans: "a" },
+                { id: 15, co: "CO2", q: "A non-technical industry analyst commands full-stack software architecture principles to capture cross-domain tech leadership roles. This demonstrates:", options: { a: "Adaptability", b: "Personal growth", c: "Job security", d: "Economic resilience" }, ans: "a" },
+                { id: 16, co: "CO2", q: "A production engineer masters advanced neural network processing logic to preserve workflow relevance in an automation sweep. This illustrates:", options: { a: "Keeping up with technological advances", b: "Reducing their skill set", c: "Career stagnation", d: "Decreasing employability" }, ans: "a" },
+                { id: 17, co: "CO2", q: "What deep correlation binds continuous skill updates to macro-level long-term professional market survival safeguards?", options: { a: "Continuous learning helps mitigate the risks of job loss due to automation", b: "Continuous learning focuses only on personal satisfaction", c: "Continuous learning reduces the need for career advancement", d: "Continuous learning decreases the ability to adapt to new roles" }, ans: "a" },
+                { id: 18, co: "CO2", q: "An engineering expert who structuralizes advanced system delivery certification study to land management seats values:", options: { a: "Career advancement", b: "Economic resilience", c: "Flexibility in changing environments", d: "Personal growth" }, ans: "a" },
+                { id: 19, co: "CO2", q: "What functions as the absolute primary reason justifying lifelong skill tracking inside automated industrial landscapes?", options: { a: "To ensure adaptability and job security", b: "To avoid switching careers", c: "To increase social interaction", d: "To limit skill development to one field" }, ans: "a" },
+                { id: 20, co: "CO2", q: "Systematically tracking down and commanding challenging skills for internal cognitive refinement tracks with:", options: { a: "Personal growth", b: "Career advancement", c: "Economic resilience", d: "Avoiding innovation" }, ans: "a" },
+                { id: 21, co: "CO2", q: "What is the primary operational execution phase block required to trigger a life-long structural education pipeline?", options: { a: "Identify learning goals", b: "Join professional networks", c: "Seek feedback from peers", d: "Apply skills practically" }, ans: "a" },
+                { id: 22, co: "CO2", q: "Which baseline strategy exploits cloud-scale educational distribution layers to upgrade technical baseline capabilities?", options: { a: "Taking an online course in machine learning on Coursera", b: "Joining a mentoring program", c: "Reading the latest publications on fintech", d: "Attending a cybersecurity conference" }, ans: "a" },
+                { id: 23, co: "CO2", q: "Why remains the formal configuration of transparent, granular learning metrics foundational to modern skill elevation tracks?", options: { a: "To determine which skills are needed and why", b: "To limit the need for practical application", c: "To reduce the need for feedback and reflection", d: "To avoid networking opportunities" }, ans: "a" },
+                { id: 24, co: "CO2", q: "How can consistent tracking and parsing of bleeding-edge research logs and literature accelerate an engineer's capability matrix?", options: { a: "It keeps individuals updated on the latest trends and developments in their field", b: "It allows participation in professional workshops", c: "It helps avoid practical application of skills", d: "It replaces the need for attending seminars and events" }, ans: "a" },
+                { id: 25, co: "CO2", q: "An enterprise engineer integrates into global technical communication channels to source structural design optimization reviews. This leverages:", options: { a: "Joining professional networks", b: "Practical application", c: "Utilizing online resources", d: "Setting learning goals" }, ans: "a" },
+                { id: 26, co: "CO2", q: "A computational engineering student codes an automated microservice application immediately after digesting theoretical system architecture docs. This shows:", options: { a: "Hands-on practice", b: "Identifying learning goals", c: "Seeking feedback and reflection", d: "Attending workshops and seminars" }, ans: "a" },
+                { id: 27, co: "CO2", q: "What structural operational feedback linkage couples hands-on deployment iterations directly to downstream skill perfection indexes?", options: { a: "Hands-on practice allows for real-world application, while feedback helps refine and improve skills", b: "Continuous improvement can replace the need for setting learning goals", c: "Practical application prevents the need for continuous improvement", d: "Practical application is unnecessary if feedback is provided" }, ans: "a" },
+                { id: 28, co: "CO2", q: "An architect sits through an intensive technical optimization symposium, then extracts data logs from peer research whitepapers. They use:", options: { a: "Attending workshops and reading books and articles", b: "Setting learning goals and joining professional networks", c: "Utilizing online resources and continuous reflection", d: "Practical application and seeking feedback" }, ans: "a" },
+                { id: 29, co: "CO2", q: "Which educational framework strategy yields the highest adaptation output speed when matching hyper-volatile industry shifts?", options: { a: "Reading the latest publications and articles", b: "Setting broad, non-specific learning goals", c: "Avoiding workshops to focus on independent learning", d: "Engaging in informal networking rather than structured professional networks" }, ans: "a" },
+                { id: 30, co: "CO2", q: "A specialist who enforces targeted learning parameters and sets structural feedback tracking protocols will statistically:", options: { a: "Achieve more targeted and continuous improvement in their skills", b: "Minimize the need for practical application", c: "Become over-reliant on online resources", d: "Avoid professional development events" }, ans: "a" },
+                { id: 31, co: "CO2", q: "What is the structural operational definition of team-based collaboration mechanics?", options: { a: "Collaborative effort to work together towards a common goal", b: "independent effort to achieve personal goals", c: "Avoiding collaboration to work more efficiently", d: "Sharing only individual successes" }, ans: "a" },
+                { id: 32, co: "CO2", q: "Which baseline skill profile serves as the structural pillar guaranteeing frictionless info conversion among team stakeholders?", options: { a: "Communication", b: "Conflict resolution", c: "Listening", d: "Flexibility" }, ans: "a" },
+                { id: 33, co: "CO2", q: "Why does active information parsing and listening stand out as a foundational asset inside distributed execution environments?", options: { a: "It helps understand and consider others' perspectives and feedback", b: "It limits communication within the team", c: "It allows team members to work independently", d: "It reduces the need for conflict resolution" }, ans: "a" },
+                { id: 34, co: "CO2", q: "How can high indices of structural personal flexibility directly elevate the cross-functional agility of an engineering squad?", options: { a: "By taking on different roles and tasks as needed", b: "By avoiding changes in the project", c: "By enforcing a strict division of responsibilities", d: "By eliminating the need for task division" }, ans: "a" },
+                { id: 35, co: "CO2", q: "During a technical architecture ideation sprint, a member submits an out-of-the-box system optimization variable. This maps into:", options: { a: "Innovation", b: "Conflict resolution", c: "Communication failure", d: "Ignoring feedback" }, ans: "a" },
+                { id: 36, co: "CO2", q: "A scrum leader handles workflow scheduling assignments specifically balancing out unique member talent indices. This multiplies:", options: { a: "Efficiency", b: "Flexibility", c: "Networking", d: "Conflict management" }, ans: "a" },
+                { id: 37, co: "CO2", q: "What relational parameter path binds micro-level team performance tracking with broader horizontal professional relationship building?", options: { a: "Teamwork encourages networking by building professional relationships that expand opportunities", b: "Networking allows team members to isolate themselves", c: "Networking and teamwork are unrelated in career development", d: "Teamwork hinders the development of professional relationships" }, ans: "a" },
+                { id: 38, co: "CO2", q: "How does systematic structural resolution of internal frictions yield elevated delivery metrics across engineering units?", options: { a: "By constructively addressing disagreements to maintain team harmony", b: "By discouraging open discussions about challenges", c: "By allowing unresolved conflicts to persist", d: "By avoiding any communication about disagreements" }, ans: "a" },
+                { id: 39, co: "CO2", q: "Which core psychological capability is paramount to safeguard team alignment vectors during sudden product timeline shifts?", options: { a: "Flexibility", b: "Innovation", c: "Conflict resolution", d: "Networking" }, ans: "a" },
+                { id: 40, co: "CO2", q: "A development cell drops total assembly timeline values through shared documentation and collective asset pooling. This proves that:", options: { a: "Shared knowledge and pooled efforts lead to more effective goal achievement", b: "Team members should focus on independent work to increase efficiency", c: "Collaboration limits the need for communication", d: "Conflict resolution is unnecessary when collaboration exists" }, ans: "a" },
+                { id: 41, co: "CO2", q: "Which character framework profile parameter ensures that cross-functional project tracking metrics match execution delivery promises?", options: { a: "Reliability", b: "Proactivity", c: "Adaptability", d: "Respect" }, ans: "a" },
+                { id: 42, co: "CO2", q: "What is the structural focus underlying individual behavioral adaptability configurations within high-pressure sprint environments?", options: { a: "Being flexible and open to changes", b: "Taking initiative and offering help", c: "Acknowledging team members' contributions", d: "Completing tasks on time" }, ans: "a" },
+                { id: 43, co: "CO2", q: "Why remains absolute baseline interpersonal respect the ultimate non-negotiable parameter stabilizing decentralized developer squads?", options: { a: "It values and appreciates the contributions of others, fostering a positive team environment", b: "It prevents team members from contributing ideas", c: "It ensures deadlines are met consistently", d: "It limits the need for collaboration" }, ans: "a" },
+                { id: 44, co: "CO2", q: "How does high baseline indicators of individual operational proactivity directly buffer team delivery velocity arrays?", options: { a: "It encourages taking initiative and offering help to team members without being asked", b: "It ensures team members focus only on their own tasks", c: "It limits communication between team members", d: "It allows team members to wait for instructions before helping others" }, ans: "a" },
+                { id: 45, co: "CO2", q: "An engineer notes a cohort blocking on an infrastructure component bug and instantly steps out of their silo to aid resolution. This exemplifies:", options: { a: "Proactivity", b: "Adaptability", c: "Conflict management", d: "Reliability" }, ans: "a" },
+                { id: 46, co: "CO2", q: "In a retro review, a stakeholder isolates process inefficiencies and outlines transparent remedial tracking actions. This represents:", options: { a: "Effective communication", b: "Respect", c: "Continuous learning", d: "Collaboration" }, ans: "a" },
+                { id: 47, co: "CO2", q: "Which precise pairing of individual character components acts as the absolute ultimate structural safeguard blocking schedule delays?", options: { a: "Reliability and proactivity", b: "Reliability and conflict management", c: "Collaboration and continuous learning", d: "Respect and adaptability" }, ans: "a" },
+                { id: 48, co: "CO2", q: "If a developer handles internal cohort communication breakdowns calmly and structures fair strategic compromise configurations, they run:", options: { a: "Conflict management", b: "Proactivity", c: "Adaptability", d: "Respect" }, ans: "a" },
+                { id: 49, co: "CO2", q: "A staff architect consistently monitors advanced workflow execution tracks to cross-train team members. This establishes:", options: { a: "Continuous learning", b: "Proactivity", c: "Conflict resolution", d: "Adaptability" }, ans: "a" },
+                { id: 50, co: "CO2", q: "Which specific vector matrix combo yields the absolute optimal workspace psychological safety baseline metrics for performance engineering?", options: { a: "Respect and collaboration", b: "Respect and conflict management", c: "Reliability and proactivity", d: "Proactivity and adaptability" }, ans: "a" }
+            ]
+        };
+
+        // State Tracking Engine Configuration Block variables
+        let currentUnit = 1;
+        let currentMode = 'answer'; // Options matrix value: 'answer' | 'analysis'
+        let userChoices = {}; // Nested hash tracking framework mapping: { [unitId]: { [questionId]: 'choiceKey' } }
+
+        // Setup persistent storage indices for active tracking metrics inside user lifecycle runs
+        function initStorage() {
+            if (!userChoices[1]) userChoices[1] = {};
+            if (!userChoices[2]) userChoices[2] = {};
+            if (!userChoices[3]) userChoices[3] = {};
+        }
+
+        // Active State Render UI Engine Logic
+        function renderActiveQuizWorkspace() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = ''; // Wipe workspace buffer smooth
+
+            const dataset = questionBank[currentUnit];
+
+            // Re-update text metric markers instantly inside side tracking sidebar widget panel
+            document.getElementById('metric-total').innerText = String(dataset.length).padStart(2, '0');
+            updateCompletionCounterMetrics();
+
+            // Set up form submission panel structural controls visibility according to current tracking mode setting
+            const actionPanel = document.getElementById('action-panel');
+            if (currentMode === 'analysis') {
+                actionPanel.classList.add('hidden');
+                document.getElementById('metric-completion-box').classList.add('opacity-40');
+            } else {
+                actionPanel.classList.remove('hidden');
+                document.getElementById('metric-completion-box').classList.remove('opacity-40');
+            }
+
+            // Loop and compile question blocks straight into real HTML DOM structures inside main application canvas
+            dataset.forEach((item, index) => {
+                const questionIndexNumber = index + 1;
+                const savedUserSelection = userChoices[currentUnit][item.id] || null;
+
+                // Question Root Card Element Creation
+                const questionCard = document.createElement('div');
+                questionCard.className = `bg-white border rounded-2xl p-6 transition-all shadow-xs relative ${savedUserSelection ? 'border-slate-300' : 'border-slate-200'
+                    }`;
+                questionCard.setAttribute('data-question-id', item.id);
+
+                // Top Header Tag Info Bar for Question Card
+                const cardHeader = document.createElement('div');
+                cardHeader.className = "flex items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4";
+
+                const leftMetaTagBlock = document.createElement('div');
+                leftMetaTagBlock.className = "flex items-center gap-2";
+
+                const numberBadge = document.createElement('span');
+                numberBadge.className = "text-sm font-black text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg";
+                numberBadge.innerText = `Q. ${String(questionIndexNumber).padStart(2, '0')}`;
+
+                const outcomeBadge = document.createElement('span');
+                outcomeBadge.className = `text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${item.co === 'CO1' ? 'bg-blue-50 text-blue-700 border-blue-100' : 'bg-purple-50 text-purple-700 border-purple-100'
+                    }`;
+                outcomeBadge.innerText = item.co;
+
+                leftMetaTagBlock.appendChild(numberBadge);
+                leftMetaTagBlock.appendChild(outcomeBadge);
+                cardHeader.appendChild(leftMetaTagBlock);
+                questionCard.appendChild(cardHeader);
+
+                // Main Core Text Body Formulation Block for Question Card
+                const questionContentText = document.createElement('p');
+                questionContentText.className = "text-base font-bold text-slate-900 leading-relaxed mb-4 pr-4";
+                questionContentText.innerText = item.q;
+                questionCard.appendChild(questionContentText);
+
+                // Radio Button Form Container Structure Options Grid Array Mapping block
+                const optionsWrapper = document.createElement('div');
+                optionsWrapper.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+
+                Object.entries(item.options).forEach(([optionKey, optionValueText]) => {
+                    const isCorrectAnswerKey = optionKey === item.ans;
+                    const isSelectedByCandidate = savedUserSelection === optionKey;
+
+                    const optionLabelContainer = document.createElement('label');
+
+                    // Complex Evaluation Flow Rule sets Determining CSS styles applied over choices according to Active Mode states
+                    let selectionBoxStyleClasses = "flex items-center gap-3 p-3.5 border rounded-xl cursor-pointer text-sm font-medium transition-all select-none ";
+
+                    if (currentMode === 'answer') {
+                        if (isSelectedByCandidate) {
+                            selectionBoxStyleClasses += "bg-indigo-50/70 border-indigo-500 text-indigo-900 shadow-xs ring-1 ring-indigo-500/30";
+                        } else {
+                            selectionBoxStyleClasses += "bg-white border-slate-200 text-slate-700 hover:bg-slate-50/80 hover:border-slate-300";
+                        }
+                    } else if (currentMode === 'analysis') {
+                        optionLabelContainer.style.pointerEvents = 'none'; // Enforce read-only locks directly
+                        if (isCorrectAnswerKey) {
+                            selectionBoxStyleClasses += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold shadow-xs ring-2 ring-emerald-500/20";
+                        } else if (isSelectedByCandidate && !isCorrectAnswerKey) {
+                            selectionBoxStyleClasses += "bg-rose-50 border-rose-400 text-rose-900 line-through decoration-rose-300/60";
+                        } else {
+                            selectionBoxStyleClasses += "bg-white border-slate-200 text-slate-400 opacity-65";
+                        }
+                    }
+
+                    optionLabelContainer.className = selectionBoxStyleClasses;
+
+                    // Radio Node Input Element parameters setup mapping config properties arrays block
+                    const inputRadioNode = document.createElement('input');
+                    inputRadioNode.type = "radio";
+                    inputRadioNode.name = `unit_${currentUnit}_q_${item.id}`;
+                    inputRadioNode.value = optionKey;
+                    inputRadioNode.checked = isSelectedByCandidate;
+                    inputRadioNode.className = "w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300 accent-indigo-600 cursor-pointer";
+
+                    if (currentMode === 'analysis') {
+                        inputRadioNode.disabled = true; // Hard-lock interaction layer securely
+                    }
+
+                    // Native functional hook handling mutation metrics adjustments directly inside runtime environments
+                    inputRadioNode.addEventListener('change', () => {
+                        if (currentMode === 'answer') {
+                            userChoices[currentUnit][item.id] = optionKey;
+                            // Clean evaluation highlights screen buffers cleanly upon interaction mutation drops
+                            document.getElementById('results-panel').classList.add('hidden');
+                            renderActiveQuizWorkspace();
+                        }
+                    });
+
+                    // Option Alphabetic Tag Marker Box element configuration structure context properties setting
+                    const keyBadgeMarker = document.createElement('span');
+
+                    let keyBadgeStyleSetup = "w-6 h-6 shrink-0 rounded-md text-xs font-bold uppercase tracking-wide flex items-center justify-center border ";
+                    if (currentMode === 'answer' && isSelectedByCandidate) {
+                        keyBadgeStyleSetup += "bg-indigo-600 text-white border-indigo-600 shadow-xs";
+                    } else if (currentMode === 'analysis' && isCorrectAnswerKey) {
+                        keyBadgeStyleSetup += "bg-emerald-600 text-white border-emerald-600 shadow-xs";
+                    } else if (currentMode === 'analysis' && isSelectedByCandidate && !isCorrectAnswerKey) {
+                        keyBadgeStyleSetup += "bg-rose-600 text-white border-rose-600 shadow-xs";
+                    } else {
+                        keyBadgeStyleSetup += "bg-slate-50 text-slate-500 border-slate-200";
+                    }
+
+                    keyBadgeMarker.className = keyBadgeStyleSetup;
+                    keyBadgeMarker.innerText = optionKey;
+
+                    // Content String Label parsing component frame elements box structure context layout property
+                    const valueStringDisplayBlock = document.createElement('span');
+                    valueStringDisplayBlock.className = "leading-tight flex-1";
+                    valueStringDisplayBlock.innerText = optionValueText;
+
+                    // Analysis evaluation state validation icon decoration block element parameters logic layout engine configuration
+                    optionLabelContainer.appendChild(inputRadioNode);
+                    optionLabelContainer.appendChild(keyBadgeMarker);
+                    optionLabelContainer.appendChild(valueStringDisplayBlock);
+
+                    // If system parameters trigger analysis tracking views display visual decoration state feedback indicators
+                    if (currentMode === 'analysis') {
+                        if (isCorrectAnswerKey) {
+                            const trackingPassIconNode = document.createElement('span');
+                            trackingPassIconNode.className = "ml-auto text-emerald-600 shrink-0 font-bold text-xs bg-emerald-100/70 px-2 py-0.5 rounded-md border border-emerald-200/50 flex items-center gap-1";
+                            trackingPassIconNode.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg> Correct`;
+                            optionLabelContainer.appendChild(trackingPassIconNode);
+                        } else if (isSelectedByCandidate) {
+                            const trackingFailIconNode = document.createElement('span');
+                            trackingFailIconNode.className = "ml-auto text-rose-600 shrink-0 font-bold text-xs bg-rose-100/70 px-2 py-0.5 rounded-md border border-rose-200/50 flex items-center gap-1";
+                            trackingFailIconNode.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg> Incorrect`;
+                            optionLabelContainer.appendChild(trackingFailIconNode);
+                        }
+                    }
+
+                    optionsWrapper.appendChild(optionLabelContainer);
+                });
+
+                questionCard.appendChild(optionsWrapper);
+                container.appendChild(questionCard);
+            });
+        }
+
+        // Compute runtime aggregate calculations monitoring response patterns across client runtimes
+        function updateCompletionCounterMetrics() {
+            const currentUnitDatasetSize = questionBank[currentUnit].length;
+            const completedItemsCount = Object.keys(userChoices[currentUnit]).length;
+            document.getElementById('metric-completed').innerText = String(completedItemsCount).padStart(2, '0');
+        }
+
+        // Dynamic Active Tab Switch Mechanism for Syllabus Sections
+        function switchUnit(targetUnitId) {
+            if (targetUnitId === currentUnit) return;
+
+            // Unset highlighted tabs configurations visually over document structures elements arrays loops block
+            [1, 2, 3].forEach(id => {
+                const tabNode = document.getElementById(`tab-u${id}`);
+                tabNode.className = "border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-3 px-1 text-sm font-bold tracking-wide flex items-center gap-2 transition-all";
+
+                const badgeNode = tabNode.querySelector('span');
+                badgeNode.className = "w-5 h-5 bg-slate-200 text-slate-700 rounded-full flex items-center justify-center text-xs";
+            });
+
+            // Set structural focal highlighting classes over selected active unit target tracking elements nodes
+            currentUnit = targetUnitId;
+            const activeTab = document.getElementById(`tab-u${currentUnit}`);
+            activeTab.className = "border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap py-3 px-1 text-sm font-bold tracking-wide flex items-center gap-2 transition-all";
+
+            const activeBadge = activeTab.querySelector('span');
+            activeBadge.className = "w-5 h-5 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-xs";
+
+            // Wipe screen visualization parameters score cache states smoothly upon transition triggers updates
+            document.getElementById('results-panel').classList.add('hidden');
+            renderActiveQuizWorkspace();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Top Navigation Toggle Router Controlling Global Interface Interpretations
+        function switchMode(targetViewMode) {
+            if (targetViewMode === currentMode) return;
+            currentMode = targetViewMode;
+
+            const btnAnswer = document.getElementById('btn-answer-mode');
+            const btnAnalysis = document.getElementById('btn-analysis-mode');
+            const badgeMode = document.getElementById('badge-mode');
+
+            if (currentMode === 'answer') {
+                btnAnswer.className = "flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all shadow-xs bg-white text-indigo-700";
+                btnAnalysis.className = "flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900";
+                badgeMode.innerText = "Answer Mode";
+                badgeMode.className = "text-xs px-2 py-0.5 rounded-md font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-100";
+                document.getElementById('results-panel').classList.add('hidden');
+            } else {
+                btnAnalysis.className = "flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all shadow-xs bg-white text-indigo-700";
+                btnAnswer.className = "flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900";
+                badgeMode.innerText = "Analysis Mode";
+                badgeMode.className = "text-xs px-2 py-0.5 rounded-md font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-100";
+                // Trigger localized evaluation tracking patterns directly onto dashboard outputs block
+                triggerStaticUnitEvaluationSummary();
+            }
+
+            renderActiveQuizWorkspace();
+        }
+
+        // Handle Active Form Submission Evaluation Layer Runtime Requests
+        function evaluateQuiz(event) {
+            event.preventDefault(); // Suspend standard reload processes completely
+            triggerStaticUnitEvaluationSummary();
+            // Force system rendering to automatically switch over viewport styles mapping onto Analysis view configuration layout properties blocks
+            switchMode('analysis');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Run Math Vector Score Matrix Aggregates Calculation Logic Process block
+        function triggerStaticUnitEvaluationSummary() {
+            const currentUnitDataset = questionBank[currentUnit];
+            let absoluteCorrectCount = 0;
+
+            currentUnitDataset.forEach(item => {
+                const candidateInputVal = userChoices[currentUnit][item.id] || null;
+                if (candidateInputVal === item.ans) {
+                    absoluteCorrectCount++;
+                }
+            });
+
+            const accuracyPercentageValue = currentUnitDataset.length > 0 ? Math.round((absoluteCorrectCount / currentUnitDataset.length) * 180) / 1.8 : 0;
+
+            // Render calculations data array fields into display metrics output dashboard panels context modules block
+            document.getElementById('score-correct').innerText = absoluteCorrectCount;
+            document.getElementById('score-total').innerText = currentUnitDataset.length;
+            document.getElementById('score-percent').innerText = `${accuracyPercentageValue.toFixed(0)}%`;
+            document.getElementById('results-panel').classList.remove('hidden');
+        }
+
+        // Primary Structural Canvas Window Bootstrap Bootstrapper Sequence Hook Calls Activation
+        window.addEventListener('DOMContentLoaded', () => {
+            initStorage();
+            renderActiveQuizWorkspace();
+        });
+    </script>
+</body>
+
+</html>
